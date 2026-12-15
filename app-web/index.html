@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afritech Company - App Démo : Devis & Clients</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f172a;color:#fff;padding:15px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.logo{color:#0ea5e9;font-weight:bold;font-size:20px}
+.btn{background:#0ea5e9;color:#fff;padding:11px 18px;border-radius:20px;border:0;cursor:pointer;font-weight:bold}
+.btn2{background:#22c55e;color:#fff;padding:11px 18px;border-radius:20px;border:0;cursor:pointer;font-weight:bold}
+.box{background:#fff;color:#111;padding:18px;border-radius:16px;margin-bottom:14px}
+.box h3{color:#0ea5e9;margin-bottom:10px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;padding:12px;border:0;border-radius:12px;background:#1e293b;color:#fff;cursor:pointer;font-weight:bold}
+.tab.active{background:#0ea5e9}
+.item{background:#f1f5f9;padding:12px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.item b{display:block}.item span{font-size:13px;color:#64748b}
+.total{background:#0f172a;color:#fff;padding:15px;border-radius:12px;text-align:center;margin-top:10px}
+.total b{font-size:24px;color:#0ea5e9}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:10px}
+</style></head>
+<body>
+
+<header><div class="logo">AFRITECH COMPANY</div><button class="btn" onclick="location.href='../index.html'">← Retour Portfolio</button></header>
+
+<h2 style="text-align:center;margin-bottom:5px">🚀 App Démo : Devis & Clients</h2>
+<p style="text-align:center;color:#94a3b8;margin-bottom:15px;font-size:14px">Testez-la comme si c'était la vôtre. Elle marche vraiment.</p>
+
+<div class="tabs">
+<button class="tab active" id="t1" onclick="show('dashboard')">📊 Tableau</button>
+<button class="tab" id="t2" onclick="show('clients')">👥 Clients</button>
+<button class="tab" id="t3" onclick="show('devis')">🧾 Nouveau Devis</button>
+</div>
+
+<div id="dashboard" class="page">
+<div class="box"><h3>📊 Aujourd'hui</h3>
+<div class="row"><div class="item"><div><b id="nbClients">0</b><span>Clients</span></div></div><div class="item"><div><b id="nbDevis">0</b><span>Devis créés</span></div></div></div>
+<div class="item"><div><b id="caTotal">0 FCFA</b><span>Chiffre d'affaires estimé</span></div></div>
+<p style="font-size:13px;color:#64748b;margin-top:8px">Changez de pays en haut du devis pour voir les prix en FCFA, $ CAD ou €.</p>
+</div>
+<div class="box"><h3>🧾 Derniers devis</h3><div id="listeDevisDash"><p style="color:#94a3b8">Aucun devis pour l'instant. Créez-en un !</p></div></div>
+</div>
+
+<div id="clients" class="page" style="display:none">
+<div class="box"><h3>👥 Ajouter un client</h3>
+<input id="nomClient" placeholder="Nom de l'entreprise / du client ex: Boutique Paris, Montréal...">
+<select id="paysClient"><option value="Cameroun">🇨🇲 Cameroun</option><option value="Canada">🇨🇦 Canada</option><option value="Europe">🇪🇺 Europe</option></select>
+<input id="telClient" placeholder="WhatsApp / Téléphone">
+<button class="btn2" style="width:100%" onclick="ajouterClient()">+ Ajouter le client</button>
+</div>
+<div class="box"><h3>Liste des clients</h3><div id="listeClients"><p style="color:#94a3b8">Aucun client.</p></div></div>
+</div>
+
+<div id="devis" class="page" style="display:none">
+<div class="box"><h3>🧾 Créer un devis</h3>
+<select id="clientDevis"><option value="">-- Choisir un client --</option></select>
+<select id="paysDevis" onchange="changerDevise()">
+<option value="FCFA">🇨🇲 Cameroun - FCFA</option>
+<option value="CAD">🇨🇦 Canada - $ CAD</option>
+<option value="EUR">🇪🇺 Europe - €</option>
+</select>
+<select id="service">
+<option value="Site Vitrine">Site Vitrine</option>
+<option value="Application de Gestion">Application de Gestion</option>
+<option value="Boutique en ligne">Boutique en ligne</option>
+<option value="Application sur mesure">Application sur mesure</option>
+</select>
+<input id="prixService" type="number" placeholder="Prix" value="75000" oninput="calculTotal()">
+<input id="qte" type="number" value="1" placeholder="Quantité" oninput="calculTotal()">
+<div class="total">Total : <br><b id="totalAff">75.000 FCFA</b><br><span style="font-size:12px;color:#94a3b8">Paiement en 2 fois : 50% pour commencer, 50% à la livraison</span></div>
+<button class="btn2" style="width:100%;margin-top:10px" onclick="creerDevis()">✅ Créer le devis</button>
+<button class="btn" style="width:100%;margin-top:8px;background:#fff;color:#111;border:1px solid #ddd" onclick="window.print()">🖨️ Imprimer / PDF</button>
+</div>
+</div>
+
+<footer>© 2026 Afritech Company - Démo - Cameroun | Canada | Europe</footer>
+
+<script>
+let clients = JSON.parse(localStorage.getItem('ac_clients')||'[]');
+let devisList = JSON.parse(localStorage.getItem('ac_devis')||'[]');
+function show(page){
+ document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ document.getElementById(page).style.display='block';
+ if(page=='dashboard') document.getElementById('t1').classList.add('active');
+ if(page=='clients') document.getElementById('t2').classList.add('active');
+ if(page=='devis') document.getElementById('t3').classList.add('active');
+ refresh();
+}
+function ajouterClient(){
+ let nom=document.getElementById('nomClient').value.trim();
+ if(!nom){alert('Mettez le nom du client');return;}
+ let c={nom:nom,pays:document.getElementById('paysClient').value,tel:document.getElementById('telClient').value};
+ clients.push(c); localStorage.setItem('ac_clients',JSON.stringify(clients));
+ document.getElementById('nomClient').value=''; document.getElementById('telClient').value='';
+ alert('Client ajouté : '+nom); refresh();
+}
+function changerDevise(){
+ let d=document.getElementById('paysDevis').value;
+ let p=document.getElementById('prixService');
+ if(d=='FCFA') p.value=75000; if(d=='CAD') p.value=600; if(d=='EUR') p.value=450;
+ calculTotal();
+}
+function calculTotal(){
+ let prix=parseFloat(document.getElementById('prixService').value||0);
+ let q=parseFloat(document.getElementById('qte').value||1);
+ let dev=document.getElementById('paysDevis').value;
+ let sym = dev=='FCFA'?' FCFA':dev=='CAD'?' $ CAD':' €';
+ document.getElementById('totalAff').innerText=(prix*q).toLocaleString('fr-FR')+sym;
+}
+function creerDevis(){
+ let cli=document.getElementById('clientDevis').value;
+ let serv=document.getElementById('service').value;
+ let total=document.getElementById('totalAff').innerText;
+ if(!cli){alert('Choisissez un client d\'abord. Allez dans Clients pour en ajouter un.'); show('clients'); return;}
+ let d={client:cli,service:serv,total:total,date:new Date().toLocaleDateString('fr-FR')};
+ devisList.push(d); localStorage.setItem('ac_devis',JSON.stringify(devisList));
+ alert('Devis créé pour '+cli+' : '+total); show('dashboard');
+}
+function refresh(){
+ let lc=document.getElementById('listeClients');
+ if(clients.length==0) lc.innerHTML='<p style="color:#94a3b8">Aucun client.</p>';
+ else lc.innerHTML=clients.map(c=>`<div class="item"><div><b>${c.nom}</b><span>${c.pays} - ${c.tel||'Pas de tel'}</span></div></div>`).join('');
+ let sel=document.getElementById('clientDevis');
+ sel.innerHTML='<option value="">-- Choisir un client --</option>'+clients.map(c=>`<option value="${c.nom}">${c.nom} - ${c.pays}</option>`).join('');
+ let ld=document.getElementById('listeDevisDash');
+ if(devisList.length==0) ld.innerHTML='<p style="color:#94a3b8">Aucun devis pour l\'instant.</p>';
+ else ld.innerHTML=devisList.slice(-5).reverse().map(d=>`<div class="item"><div><b>${d.service}</b><span>${d.client} - ${d.date}</span></div><b style="color:#0ea5e9">${d.total}</b></div>`).join('');
+ document.getElementById('nbClients').innerText=clients.length;
+ document.getElementById('nbDevis').innerText=devisList.length;
+ document.getElementById('caTotal').innerText=devisList.length+' devis créés';
+}
+calculTotal(); refresh();
+</script>
+</body></html>
