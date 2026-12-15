@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paris Eats - Livraison à Paris</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background:#e5e5e5; display:flex; justify-content:center; }
+.phone { width:100%; max-width:420px; background:#fff; min-height:100vh; position:relative; padding-bottom:80px; overflow:hidden; }
+.top { background:#00CCBC; color:white; padding:16px 16px 12px; border-radius:0 0 20px 20px; }
+.top-row { display:flex; justify-content:space-between; align-items:center; }
+.top small { opacity:.9; font-size:12px; }
+.top h2 { font-size:20px; margin-top:2px; }
+.badge { background:white; color:#00CCBC; font-weight:800; padding:6px 10px; border-radius:20px; font-size:12px; }
+.search { background:white; border-radius:25px; padding:11px 14px; margin:14px 0 4px; color:#888; font-size:14px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+.content { padding:14px 16px; }
+h3 { font-size:17px; margin:14px 0 10px; }
+.cats { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
+.cats button { white-space:nowrap; border:1px solid #eee; background:#f7f7f7; padding:8px 14px; border-radius:20px; cursor:pointer; font-size:13px; }
+.cats button.active { background:#000; color:white; border-color:#000; }
+.card { display:flex; gap:12px; background:#fff; border:1px solid #f0f0f0; border-radius:16px; padding:12px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.04); }
+.emoji { width:70px; height:70px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:36px; }
+.card-info { flex:1; }
+.card-info b { font-size:15px; }
+.card-info p { font-size:12px; color:#777; margin:3px 0; }
+.price-row { display:flex; justify-content:space-between; align-items:center; margin-top:6px; }
+.price { font-weight:800; font-size:15px; }
+.add { background:#00CCBC; color:white; border:none; padding:7px 14px; border-radius:20px; font-weight:700; cursor:pointer; }
+.restau { display:flex; gap:10px; margin-bottom:12px; }
+.restau div { flex:1; background:#f8f8f8; border-radius:14px; padding:12px; text-align:center; font-size:13px; }
+.restau span { font-size:26px; display:block; }
+.cart-bar { position:fixed; bottom:70px; left:50%; transform:translateX(-50%); width:min(390px, 92%); background:#000; color:white; padding:13px 16px; border-radius:25px; display:none; justify-content:space-between; align-items:center; cursor:pointer; font-weight:700; z-index:10; }
+.bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:min(420px, 100%); background:white; border-top:1px solid #eee; display:flex; justify-content:space-around; padding:10px 0 14px; z-index:11; }
+.bottom-nav button { background:none; border:none; font-size:11px; color:#888; cursor:pointer; text-align:center; }
+.bottom-nav button.active { color:#00CCBC; font-weight:700; }
+.bottom-nav span { font-size:20px; display:block; }
+.page { display:none; }
+.page.active { display:block; }
+.track { background:#FFF3CD; border-radius:14px; padding:14px; margin-top:10px; }
+.track b { color:#856404; }
+.progress { height:8px; background:#eee; border-radius:10px; margin:10px 0; overflow:hidden; }
+.progress i { display:block; height:100%; width:70%; background:#00CCBC; }
+input { width:100%; padding:12px; border:1px solid #ddd; border-radius:10px; margin:6px 0; }
+.order-btn { width:100%; background:#00CCBC; color:white; border:none; padding:14px; border-radius:12px; font-weight:800; font-size:15px; margin-top:10px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="top-row">
+      <div><small>📍 Livrer à</small><h2>Paris, 11ème 🇫🇷</h2></div>
+      <div class="badge">UE • € EUR</div>
+    </div>
+    <div class="search">🔍 Rechercher un plat, un restaurant...</div>
+  </div>
+
+  <div class="content">
+    <!-- PAGE ACCUEIL -->
+    <div id="page-accueil" class="page active">
+      <h3>🍽️ Restaurants populaires à Paris</h3>
+      <div class="restau">
+        <div><span>🥐</span><b>Le Croissant Doré</b><br><small>⭐ 4.8 • 15-20 min</small></div>
+        <div><span>🍔</span><b>Burger Parisien</b><br><small>⭐ 4.7 • 20-25 min</small></div>
+        <div><span>🍣</span><b>Sushi Tokyo Paris</b><br><small>⭐ 4.9 • 25-30 min</small></div>
+      </div>
+
+      <h3>🔥 Populaires près de chez vous</h3>
+      <div class="cats">
+        <button class="active" onclick="filtrer('tout',this)">Tout</button>
+        <button onclick="filtrer('francais',this)">Français</button>
+        <button onclick="filtrer('burger',this)">Burgers</button>
+        <button onclick="filtrer('asiatique',this)">Asiatique</button>
+      </div>
+
+      <div id="liste">
+        <div class="card" data-cat="francais">
+          <div class="emoji" style="background:#FFF3CD">🥐</div>
+          <div class="card-info"><b>Croissant au Beurre</b><p>Le Croissant Doré • Paris 11ème</p><p>⭐ 4.8 • 15-20 min • Livraison 1,90 €</p>
+          <div class="price-row"><span class="price">3,50 €</span><button class="add" onclick="ajouter('Croissant au Beurre',3.5)">+ Ajouter</button></div></div>
+        </div>
+        <div class="card" data-cat="burger">
+          <div class="emoji" style="background:#FFE0D6">🍔</div>
+          <div class="card-info"><b>Burger Parisien Truffe</b><p>Burger Parisien • Paris 11ème</p><p>⭐ 4.7 • 20-25 min • Livraison 2,50 €</p>
+          <div class="price-row"><span class="price">12,90 €</span><button class="add" onclick="ajouter('Burger Parisien Truffe',12.9)">+ Ajouter</button></div></div>
+        </div>
+        <div class="card" data-cat="francais">
+          <div class="emoji" style="background:#E8F5E9">🥗</div>
+          <div class="card-info"><b>Salade Niçoise</b><p>Le Croissant Doré • Paris</p><p>⭐ 4.6 • 15 min • Livraison 1,90 €</p>
+          <div class="price-row"><span class="price">9,50 €</span><button class="add" onclick="ajouter('Salade Niçoise',9.5)">+ Ajouter</button></div></div>
+        </div>
+        <div class="card" data-cat="asiatique">
+          <div class="emoji" style="background:#E3F2FD">🍣</div>
+          <div class="card-info"><b>Menu Sushi 12 pièces</b><p>Sushi Tokyo Paris • Paris 11ème</p><p>⭐ 4.9 • 25-30 min • Livraison 2,90 €</p>
+          <div class="price-row"><span class="price">18,90 €</span><button class="add" onclick="ajouter('Menu Sushi 12 pièces',18.9)">+ Ajouter</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE PANIER -->
+    <div id="page-panier" class="page">
+      <h3>🛒 Votre panier</h3>
+      <div id="panier-contenu"><p style="color:#888">Votre panier est vide. Ajoutez un plat.</p></div>
+      <div id="total-zone" style="display:none">
+        <p style="display:flex;justify-content:space-between;margin:10px 0"><span>Livraison</span><b>2,50 €</b></p>
+        <p style="display:flex;justify-content:space-between;font-size:18px"><span>Total</span><b id="total">0 €</b></p>
+        <input placeholder="Votre nom complet">
+        <input placeholder="Votre adresse à Paris - ex: 12 Rue Oberkampf">
+        <input placeholder="Votre email">
+        <button class="order-btn" onclick="commander()">Commander - Payer à la livraison</button>
+      </div>
+    </div>
+
+    <!-- PAGE SUIVI -->
+    <div id="page-suivi" class="page">
+      <h3>🛵 Suivi de livraison</h3>
+      <div class="track"><b>✅ Commande confirmée - Paris 11ème</b><p style="margin-top:6px;font-size:13px">Votre livreur est en route. Arrivée dans 18 min.</p><div class="progress"><i></i></div><p style="font-size:12px">Préparation → En cours de livraison → Arrivée</p></div>
+      <div style="background:#f7f7f7;border-radius:14px;padding:14px;margin-top:12px"><b>🚴 Livreur : Karim</b><p style="font-size:13px;color:#555;margin-top:4px">⭐ 4.9 • Vélo électrique • +33 6 12 34 56 78</p></div>
+    </div>
+
+    <!-- PAGE PROFIL -->
+    <div id="page-profil" class="page">
+      <h3>👤 Mon Profil - UE</h3>
+      <div style="text-align:center;padding:20px;background:#f7f7f7;border-radius:16px"><span style="font-size:50px">👤</span><h3 style="margin-top:8px">Client Paris Eats</h3><p style="color:#777;font-size:13px">Paris, France • Membre depuis 2026</p></div>
+      <p style="margin:14px 0;line-height:26px">📦 Mes commandes : 12<br>⭐ Points fidélité : 340 pts<br>💳 Paiement : Carte Visa •••• 4242<br>🌍 Langue : Français • Devise : Euro (€)</p>
+    </div>
+  </div>
+
+  <div class="cart-bar" id="cart-bar" onclick="aller('panier')">🛒 Voir le panier • <span id="cart-total">0 €</span> →</div>
+
+  <div class="bottom-nav">
+    <button class="active" onclick="aller('accueil',this)"><span>🏠</span>Accueil</button>
+    <button onclick="aller('panier',this)"><span>🛒</span>Panier</button>
+    <button onclick="aller('suivi',this)"><span>🛵</span>Suivi</button>
+    <button onclick="aller('profil',this)"><span>👤</span>Profil</button>
+  </div>
+</div>
+
+<script>
+let panier = [];
+let total = 0;
+function ajouter(nom, prix){
+  panier.push({nom, prix}); total += prix;
+  document.getElementById('cart-bar').style.display='flex';
+  document.getElementById('cart-total').innerText = total.toFixed(2).replace('.',',') + ' €';
+  alert(nom + ' ajouté !');
+  afficherPanier();
+}
+function afficherPanier(){
+  let zone = document.getElementById('panier-contenu');
+  if(panier.length===0){ zone.innerHTML='<p style="color:#888">Votre panier est vide.</p>'; document.getElementById('total-zone').style.display='none'; return; }
+  zone.innerHTML = panier.map(p=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee"><span>${p.nom}</span><b>${p.prix.toFixed(2).replace('.',',')} €</b></div>`).join('');
+  document.getElementById('total-zone').style.display='block';
+  document.getElementById('total').innerText = (total+2.5).toFixed(2).replace('.',',') + ' €';
+}
+function aller(page, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(btn){ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  window.scrollTo(0,0);
+}
+function filtrer(cat, btn){
+  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  document.querySelectorAll('#liste .card').forEach(c=>{ c.style.display = (cat==='tout' || c.dataset.cat===cat) ? 'flex' : 'none'; });
+}
+function commander(){
+  alert('Merci ! Commande de ' + (total+2.5).toFixed(2) + ' € confirmée pour Paris. Livreur en route !');
+  aller('suivi');
+}
+</script>
+</body>
+</html>
