@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORDIK - Vetements Hiver Canada</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f7f7f7;color:#111}
+header{background:#111;color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:20px}
+header button{background:white;color:#111;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
+.promo{background:#ff3b30;color:white;text-align:center;padding:8px;font-size:13px;font-weight:bold}
+.hero{background:#111;color:white;padding:45px 20px;text-align:center}
+.hero h1{font-size:34px;line-height:1.2;margin-bottom:10px}
+.hero h1 span{color:#ff3b30}
+.hero p{color:#ccc;margin-bottom:18px}
+.hero button{background:#ff3b30;color:white;border:none;padding:13px 24px;border-radius:25px;font-weight:bold;cursor:pointer;font-size:15px}
+.filtres{display:flex;gap:8px;justify-content:center;padding:18px 15px;flex-wrap:wrap}
+.filtres button{padding:8px 14px;border:1px solid #ddd;background:white;border-radius:20px;cursor:pointer}
+.filtres button.actif{background:#111;color:white}
+.section{max-width:1000px;margin:auto;padding:10px 20px 30px}
+.section h2{margin-bottom:4px}
+.section>p{color:#666;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.card img{width:100%;height:220px;object-fit:cover}
+.card-body{padding:14px}
+.badge{font-size:11px;background:#e8f5e9;color:#2e7d32;padding:4px 8px;border-radius:10px;font-weight:bold}
+.card-body h3{margin:8px 0 4px;font-size:16px}
+.card-body p{font-size:13px;color:#666}
+.prix{display:flex;gap:8px;align-items:center;margin:10px 0}
+.prix b{font-size:18px}
+.prix s{color:#999;font-size:13px}
+.prix span{color:#ff3b30;font-size:12px;font-weight:bold}
+.card-body button{width:100%;background:#111;color:white;border:none;padding:11px;border-radius:20px;font-weight:bold;cursor:pointer}
+.panier{position:fixed;right:15px;bottom:15px;background:#111;color:white;padding:14px 18px;border-radius:30px;cursor:pointer;font-weight:bold;z-index:20}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;justify-content:center;align-items:flex-end;z-index:30}
+.modal.open{display:flex}
+.box{background:white;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.box input,.box select{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px}
+.ligne{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.total{font-weight:bold;font-size:18px;display:flex;justify-content:space-between;margin:15px 0}
+.checkout{width:100%;background:#111;color:white;border:none;padding:14px;border-radius:12px;font-weight:bold;cursor:pointer}
+footer{background:#111;color:white;text-align:center;padding:25px 20px;line-height:1.6;margin-top:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:26px}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="promo">LIVRAISON GRATUITE au Canada des 99 $ | Retours 30 jours</div>
+<header><b>NORDIK Canada</b><button onclick="ouvrirPanier()">Panier (<span id="count">0</span>)</button></header>
+<div class="hero">
+<h1>L'hiver canadien,<br><span>sans avoir froid.</span></h1>
+<p>Parka -30C, Hoodies, Bottes. Livraison a Toronto, Montreal, Vancouver en 2-4 jours.</p>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Voir la Collection</button>
+<p style="margin-top:15px;font-size:13px">4.9 - 2340 avis | Marque Canadienne</p>
+</div>
+<div class="filtres">
+<button class="actif" onclick="filtrer('tout',this)">Tout</button>
+<button onclick="filtrer('manteau',this)">Manteaux</button>
+<button onclick="filtrer('haut',this)">Hauts</button>
+<button onclick="filtrer('accessoire',this)">Accessoires</button>
+<button onclick="filtrer('chaussure',this)">Chaussures</button>
+</div>
+<div class="section" id="shop">
+<h2>Nouveautes Hiver 2026</h2>
+<p>Stock a Montreal. Expedie en 24h.</p>
+<div class="grid" id="grid">
+<div class="card" data-cat="manteau">
+<img src="parka.jpg"><div class="card-body"><span class="badge">BEST-SELLER</span><h3>Parka Nordik -30C</h3><p>Capuche fourrure, impermeable, beige</p><div class="prix"><b>249 $ CAD</b><s>329 $</s><span>-24%</span></div><button onclick="ajouter('Parka Nordik -30C',249)">Ajouter au panier +</button></div></div>
+<div class="card" data-cat="haut">
+<img src="hoodie.jpg"><div class="card-body"><span class="badge">NOUVEAU</span><h3>Hoodie Oversize Gris</h3><p>Polair interieur, tres chaud, unisexe</p><div class="prix"><b>89 $ CAD</b><s>119 $</s><span>-25%</span></div><button onclick="ajouter('Hoodie Oversize Gris',89)">Ajouter au panier +</button></div></div>
+<div class="card" data-cat="accessoire">
+<img src="bonnet.jpg"><div class="card-body"><span class="badge">EN STOCK</span><h3>Bonnet Tricote Noir</h3><p>Laine double, taille unique</p><div class="prix"><b>35 $ CAD</b><s>45 $</s><span>-22%</span></div><button onclick="ajouter('Bonnet Tricote Noir',35)">Ajouter au panier +</button></div></div>
+<div class="card" data-cat="chaussure">
+<img src="bottes.jpg"><div class="card-body"><span class="badge">BEST-SELLER</span><h3>Bottes de Neige</h3><p>Impermeables, fourrure, antiderapant</p><div class="prix"><b>179 $ CAD</b><s>229 $</s><span>-22%</span></div><button onclick="ajouter('Bottes de Neige',179)">Ajouter au panier +</button></div></div>
+<div class="card" data-cat="accessoire">
+<img src="echarpe.jpg"><div class="card-body"><span class="badge">EN STOCK</span><h3>Echarpe a Carreaux</h3><p>Rouge / Noir, 180cm, tres chaude</p><div class="prix"><b>49 $ CAD</b><s>65 $</s><span>-25%</span></div><button onclick="ajouter('Echarpe a Carreaux',49)">Ajouter au panier +</button></div></div>
+<div class="card" data-cat="accessoire">
+<img src="gants.jpg"><div class="card-body"><span class="badge">NOUVEAU</span><h3>Gants Tactiles</h3><p>Utilise ton telephone sans enlever les gants</p><div class="prix"><b>39 $ CAD</b><s>55 $</s><span>-29%</span></div><button onclick="ajouter('Gants Tactiles',39)">Ajouter au panier +</button></div></div>
+</div>
+</div>
+<div class="panier" onclick="ouvrirPanier()">Voir mon panier - <span id="totalMini">0 $</span></div>
+<div class="modal" id="modal"><div class="box">
+<h3>Ton Panier</h3><p style="color:#666;font-size:13px;margin:8px 0">Livraison partout au Canada</p>
+<div id="liste"></div>
+<div class="total"><span>Total :</span><span id="total">0 $ CAD</span></div>
+<p style="font-size:13px;color:#666;margin-bottom:10px">Livraison : Gratuite des 99 $ sinon 12.99 $</p>
+<input id="nom" placeholder="Ton nom complet">
+<input id="ville" placeholder="Ville - Ex: Montreal, Toronto">
+<select id="province"><option>Quebec</option><option>Ontario</option><option>Colombie-Britannique</option><option>Alberta</option><option>Autre province</option></select>
+<input id="email" placeholder="Ton email - Ex: toi@gmail.com">
+<button class="checkout" onclick="commander()">Commander - Payer a la livraison</button>
+<button onclick="fermerPanier()" style="width:100%;margin-top:10px;padding:10px;background:#eee;border:none;border-radius:10px;cursor:pointer">Continuer mes achats</button>
+</div></div>
+<footer><b>NORDIK Canada</b><br>Montreal, Quebec, Canada<br>Livraison 2-4 jours partout au Canada<br>support@nordik.ca | Retours gratuits 30 jours</footer>
+<script>
+let panier=[];
+function ajouter(nom,prix){panier.push({nom,prix});maj();}
+function maj(){
+document.getElementById('count').innerText=panier.length;
+let total=panier.reduce((a,b)=>a+b.prix,0);
+document.getElementById('totalMini').innerText=total+" $";
+document.getElementById('total').innerText=total+" $ CAD";
+let html="";
+if(panier.length==0) html="<p>Ton panier est vide. Ajoute un produit.</p>";
+panier.forEach((p,i)=>{ html+="<div class='ligne'><span>"+p.nom+"</span><b>"+p.prix+" $</b></div>" });
+document.getElementById('liste').innerHTML=html;
+}
+function ouvrirPanier(){document.getElementById('modal').classList.add('open');}
+function fermerPanier(){document.getElementById('modal').classList.remove('open');}
+function filtrer(cat,btn){
+document.querySelectorAll('.filtres button').forEach(b=>b.classList.remove('actif'));btn.classList.add('actif');
+document.querySelectorAll('.card').forEach(c=>{ c.style.display=(cat=='tout'||c.dataset.cat==cat)?'block':'none' });
+}
+function commander(){
+let nom=document.getElementById('nom').value||"Client";
+let ville=document.getElementById('ville').value||"Montreal";
+let total=panier.reduce((a,b)=>a+b.prix,0);
+if(total==0){ alert("Ton panier est vide ! Ajoute un produit d'abord."); return; }
+alert("Merci "+nom+" ! Commande de "+total+" $ CAD confirmee pour "+ville+". On t'envoie un email de confirmation.");
+panier=[];maj();fermerPanier();
+}
+maj();
+</script>
+</body>
+</html>
