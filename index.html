@@ -1366,65 +1366,43 @@ function afficherChamps() {
 #afri-chat-inputs button{background:#25D366;color:white;border:none;padding:9px 14px;border-radius:20px;cursor:pointer}
 #afri-quick{display:flex;flex-wrap:wrap;padding:0 10px 10px;gap:5px}
 #afri-quick button{background:#075E54;color:white;border:none;padding:7px 10px;border-radius:15px;cursor:pointer;font-size:13px}
-/* BARRE DU HAUT PRO - IDENTIQUE SUR LES 2 PAGES */
+/* BARRE DU HAUT - ÉCARTS 100% ÉGAUX */
 .topbar {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 22px !important;
+  gap: 0 !important;
   padding: 10px 15px !important;
   height: auto !important;
-  min-height: 44px !important;
   flex-wrap: wrap !important;
 }
-/* On aplatit la structure pour que les 2 pages soient pareilles */
-.topbar > div, .topbar > span, .topbar > ul, .topbar > nav {
+.topbar > div, .topbar > span, .topbar > ul, .topbar > nav, .topbar > div > div {
   display: contents !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-/* Email + téléphone : cachés partout, ils sont dans Contact */
+/* On tue l'élément qui fait le gros trou entre FR et EN */
+.topbar span, .topbar .separator, .topbar .divider {
+  display: none !important;
+}
 .topbar a[href^="mailto:"],
 .topbar a[href^="tel:"] {
   display: none !important;
 }
-/* Toutes les icônes + FR / EN : même taille, même alignement */
 .topbar a {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   width: 32px !important;
   height: 32px !important;
-  margin: 0 !important;
+  margin: 0 10px !important;
   padding: 0 !important;
   font-size: 19px !important;
-  line-height: 1 !important;
-  text-decoration: none !important;
 }
-/* FR / EN un peu plus larges pour le texte */
 .topbar a[href*="index"] {
-  width: auto !important;
-  padding: 0 6px !important;
+  width: 32px !important;
   font-size: 14px !important;
   font-weight: 700 !important;
-  letter-spacing: 1px !important;
-}
-.topbar i, .topbar svg {
-  margin: 0 !important;
-  padding: 0 !important;
-  line-height: 1 !important;
-}
-
-@media (max-width: 768px) {
-  .topbar {
-    gap: 18px !important;
-    padding: 10px !important;
-  }
-  .topbar a {
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 18px !important;
-  }
 }
 </style>
 
