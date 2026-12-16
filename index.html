@@ -1370,24 +1370,51 @@ function afficherChamps() {
 #afri-quick button{background:#075E54;color:white;border:none;padding:7px 10px;border-radius:15px;cursor:pointer;font-size:13px}
 @media (max-width: 768px) {
   .topbar {
-    padding: 8px !important;
+    padding: 8px 10px !important;
     height: auto !important;
+    min-height: auto !important;
     overflow: visible !important;
     display: flex !important;
-    flex-direction: row !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    text-align: center !important;
+  }
+  /* L'email tout seul sur sa ligne */
+  .topbar a[href^="mailto:"] {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    word-break: break-all !important;
+  }
+  /* FORCER toutes les icônes à apparaître, même Instagram et Messenger */
+  .topbar .social-links,
+  .topbar .d-none,
+  .topbar .d-md-flex,
+  .topbar .d-lg-flex,
+  .topbar .d-md-none {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
-    gap: 10px !important;
+    gap: 14px !important;
+    width: 100% !important;
   }
-  .topbar span, .topbar small, .topbar .email-text {
-    display: none !important;
+  .topbar .social-links a,
+  .topbar a[href*="instagram"],
+  .topbar a[href*="m.me"],
+  .topbar a[href*="messenger"] {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: 18px !important;
   }
-  .topbar a {
-    font-size: 14px !important;
-  }
-  .topbar .social-links,
-  .topbar .d-none {
-    display: flex !important;
+  .topbar i, .topbar svg {
+    display: inline-block !important;
+    visibility: visible !important;
   }
 }
 </style>
