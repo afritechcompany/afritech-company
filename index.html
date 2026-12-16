@@ -1372,49 +1372,40 @@ function afficherChamps() {
   .topbar {
     padding: 8px 10px !important;
     height: auto !important;
-    min-height: auto !important;
     overflow: visible !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 6px !important;
+    gap: 8px !important;
     text-align: center !important;
   }
-  /* L'email tout seul sur sa ligne */
+  /* Enlever le chevauchement de l'email */
+  .topbar * {
+    position: static !important;
+    transform: none !important;
+  }
+  /* L'email tout seul sur sa ligne, en entier, centré */
   .topbar a[href^="mailto:"] {
     display: block !important;
     width: 100% !important;
+    order: -1 !important;
     text-align: center !important;
     font-size: 13px !important;
+    white-space: normal !important;
     word-break: break-all !important;
   }
-  /* FORCER toutes les icônes à apparaître, même Instagram et Messenger */
+  /* Cacher le texte en double de l'email s'il y en a 2 */
+  .topbar a[href^="mailto:"] + span,
+  .topbar a[href^="mailto:"] + small {
+    display: none !important;
+  }
   .topbar .social-links,
-  .topbar .d-none,
-  .topbar .d-md-flex,
-  .topbar .d-lg-flex,
-  .topbar .d-md-none {
+  .topbar .d-none {
     display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    flex-wrap: wrap !important;
     justify-content: center !important;
+    flex-wrap: wrap !important;
     gap: 14px !important;
-    width: 100% !important;
-  }
-  .topbar .social-links a,
-  .topbar a[href*="instagram"],
-  .topbar a[href*="m.me"],
-  .topbar a[href*="messenger"] {
-    display: inline-flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    font-size: 18px !important;
-  }
-  .topbar i, .topbar svg {
-    display: inline-block !important;
-    visibility: visible !important;
   }
 }
 </style>
