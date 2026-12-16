@@ -1369,43 +1369,35 @@ function afficherChamps() {
 #afri-quick{display:flex;flex-wrap:wrap;padding:0 10px 10px;gap:5px}
 #afri-quick button{background:#075E54;color:white;border:none;padding:7px 10px;border-radius:15px;cursor:pointer;font-size:13px}
 @media (max-width: 768px) {
+  /* Sur téléphone seulement, on cache l'email et le téléphone */
+  .topbar a[href^="mailto:"],
+  .topbar a[href^="tel:"] {
+    display: none !important;
+  }
   .topbar {
     padding: 8px 10px !important;
     height: auto !important;
-    overflow: visible !important;
     display: flex !important;
-    flex-direction: column !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
-    text-align: center !important;
+    gap: 16px !important;
   }
-  /* Enlever le chevauchement de l'email */
-  .topbar * {
-    position: static !important;
-    transform: none !important;
-  }
-  /* L'email tout seul sur sa ligne, en entier, centré */
-  .topbar a[href^="mailto:"] {
-    display: block !important;
-    width: 100% !important;
-    order: -1 !important;
-    text-align: center !important;
-    font-size: 13px !important;
-    white-space: normal !important;
-    word-break: break-all !important;
-  }
-  /* Cacher le texte en double de l'email s'il y en a 2 */
-  .topbar a[href^="mailto:"] + span,
-  .topbar a[href^="mailto:"] + small {
-    display: none !important;
-  }
-  .topbar .social-links,
-  .topbar .d-none {
+  .topbar > div, .topbar > span, .topbar > ul {
     display: flex !important;
-    justify-content: center !important;
+    flex-direction: row !important;
     flex-wrap: wrap !important;
-    gap: 14px !important;
+    justify-content: center !important;
+    gap: 16px !important;
+  }
+  .topbar .social-links {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 16px !important;
+  }
+  .topbar .social-links a {
+    font-size: 20px !important;
   }
 }
 </style>
