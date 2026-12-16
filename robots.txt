@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://afritechcompany.github.io/afritechcompany/sitemap.xml
