@@ -43,8 +43,6 @@
     <div class="topbar d-flex align-items-center dark-background">
       <div class="container d-flex justify-content-center justify-content-md-between">
         <div class="contact-info d-flex align-items-center">
-          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:contactafritechcompany@gmail.com">contactafritechcompany@gmail.com</a></i>
-          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+237 691797877</span></i>
         </div>
        <div class="social-links d-none d-md-flex align-items-center">
   <a href="https://wa.me/237691797877" target="_blank" class="twitter"><i class="bi bi-whatsapp"></i></a>
@@ -1368,36 +1366,64 @@ function afficherChamps() {
 #afri-chat-inputs button{background:#25D366;color:white;border:none;padding:9px 14px;border-radius:20px;cursor:pointer}
 #afri-quick{display:flex;flex-wrap:wrap;padding:0 10px 10px;gap:5px}
 #afri-quick button{background:#075E54;color:white;border:none;padding:7px 10px;border-radius:15px;cursor:pointer;font-size:13px}
+/* BARRE DU HAUT PRO - IDENTIQUE SUR LES 2 PAGES */
+.topbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 22px !important;
+  padding: 10px 15px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  flex-wrap: wrap !important;
+}
+/* On aplatit la structure pour que les 2 pages soient pareilles */
+.topbar > div, .topbar > span, .topbar > ul, .topbar > nav {
+  display: contents !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+/* Email + téléphone : cachés partout, ils sont dans Contact */
+.topbar a[href^="mailto:"],
+.topbar a[href^="tel:"] {
+  display: none !important;
+}
+/* Toutes les icônes + FR / EN : même taille, même alignement */
+.topbar a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+}
+/* FR / EN un peu plus larges pour le texte */
+.topbar a[href*="index"] {
+  width: auto !important;
+  padding: 0 6px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+}
+.topbar i, .topbar svg {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
 @media (max-width: 768px) {
-  /* Sur téléphone seulement, on cache l'email et le téléphone */
-  .topbar a[href^="mailto:"],
-  .topbar a[href^="tel:"] {
-    display: none !important;
-  }
   .topbar {
-    padding: 8px 10px !important;
-    height: auto !important;
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 16px !important;
+    gap: 18px !important;
+    padding: 10px !important;
   }
-  .topbar > div, .topbar > span, .topbar > ul {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 16px !important;
-  }
-  .topbar .social-links {
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 16px !important;
-  }
-  .topbar .social-links a {
-    font-size: 20px !important;
+  .topbar a {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 18px !important;
   }
 }
 </style>
