@@ -933,6 +933,7 @@ We don't just make beautiful websites. We create fast, professional websites bui
         <input type="hidden" name="_subject" value="New message from Afritech Company website">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://afritechcompany.github.io/afritech-company/index-en.html#contact">
 
         <label style="display:block; font-size:12px; font-weight:bold; margin-top:15px;">YOUR NAME *</label>
         <input type="text" name="Name" placeholder="Your Name" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; margin-top:5px;">
@@ -1094,6 +1095,9 @@ function afficherChamps() {
             <h4>Join Our Newsletter</h4>
             <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
             <form action="https://formsubmit.co/contactafritechcompany@gmail.com" method="post" class="php-email-form">
+              <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://afritechcompany.github.io/afritech-company/index-en.html#contact">
+<input type="hidden" name="_subject" value="New Newsletter Subscriber - Afritech Company">
               <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
               <div class="loading">Loading</div>
               <div class="error-message"></div>
