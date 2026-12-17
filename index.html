@@ -1001,11 +1001,10 @@ Nous ne faisons pas juste des beaux sites. Nous créons des sites rapides, profe
         <input type="hidden" name="_subject" value="Nouveau message depuis le site Afritech Company">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
-
-        <label style="display:block; font-size:12px; font-weight:bold; margin-top:15px;">VOTRE NOM *</label>
+        <input type="hidden" name="_next" value="https://afritechcompany.github.io/afritech-company/#contact">
+<label style="display:block; font-size:12px; font-weight:bold; margin-top:15px;">VOTRE NOM *</label>
         <input type="text" name="Nom" placeholder="Votre Nom" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; margin-top:5px;">
-
-        <label style="display:block; font-size:12px; font-weight:bold; margin-top:15px;">VOTRE EMAIL *</label>
+ <label style="display:block; font-size:12px; font-weight:bold; margin-top:15px;">VOTRE EMAIL *</label>
         <input type="email" name="Email" placeholder="Votre Email" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; margin-top:5px;">
 
         <label style="display:block; font-size:12px; font-weight:bold; margin-top:15px;">VOTRE TÉLÉPHONE</label>
@@ -1222,6 +1221,8 @@ function afficherChamps() {
   <h4>Rejoignez notre Newsletter</h4>
   <p>Abonnez-vous à notre newsletter et recevez les dernières nouvelles sur nos produits et services !</p>
   <form action="https://formsubmit.co/contactafritechcompany@gmail.com" method="post" class="php-email-form">
+    <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://afritechcompany.github.io/afritech-company/#contact">
     <div class="newsletter-form"><input type="email" name="email" placeholder="Votre adresse email"><input type="submit" value="S'abonner"></div>
     <div class="loading">Chargement...</div>
     <div class="error-message"></div>
